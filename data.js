@@ -76,8 +76,8 @@ window.SITE_DATA = {
       meta: "TypeScript · NestJS · 15 commits · Nov 2026",
     },
     {
-      title: "Voice-Agent — Sub-500ms Voice AI",
-      meta: "Python · Deepgram · Groq · Oct 2026",
+      title: "Voice-Agent — Real-Time Voice AI",
+      meta: "Python · 702→231 ms TTFA · 63× de-echo · 105 tests",
     },
     {
       title: "rubic-cube — 2×2×2 Optimal Solver",
@@ -143,24 +143,24 @@ window.SITE_DATA = {
     },
     {
       code: "B2",
-      tag: "Python · real-time AI",
+      tag: "Python · Asyncio · ONNX · WebRTC",
       title: "Voice-Agent",
       subtitle:
-        "Sub-500ms full-duplex voice AI agent with Deepgram, Silero VAD & Groq",
+        "Full-duplex voice AI pipeline — 702→231 ms warm TTFA, WebRTC AEC3, 63× faster de-echo & 105 tests",
       img: "img/proj_voice.jpg",
       summary:
-        "A low-latency, full-duplex real-time voice AI engine combining a persistent Deepgram WebSocket, Silero VAD (ONNX), Groq streaming LLM, a 2-tier clause chunker, and streaming TTS (ElevenLabs v4 / Cartesia). Orchestrated with generation-token cancellation, layered barge-in detection, optional WebRTC AEC3 echo cancellation, and transcript validation before every LLM call.",
+        "A full-duplex, streaming real-time voice AI engine (16 kHz mono PCM16, 32 ms / 512-sample frames) integrating Deepgram nova-3 STT, Silero VAD v5 (ONNX Runtime), Groq streaming LLM, and Cartesia (sonic-latest) / ElevenLabs TTS behind a generation-token (gen_id) cancellation engine that eliminates stale audio ('ghost voice') on barge-in. Built on a non-blocking PortAudio + asyncio architecture with structured turn tracing, rolling p50/p95 metrics, self-healing WebSocket reconnects, and skip-ahead lag bounding (≤ 0.5 s).",
       highlights: [
-        "Persistent Deepgram WebSocket + ONNX Silero VAD auto-download",
-        "Layered barge-in (energy + transcript + suspicion window)",
-        "Generation-token cancellation & 2-tier clause chunking for snappy speech",
-        "Built-in CLI modes: --no-audio smoke test, --check-mic, and --debug",
+        "Generation-token (gen_id) cancellation + Cartesia context_id multiplexing: measured 702 ms cold → 231 ms warm TTFA (~67% faster)",
+        "Multi-threaded PortAudio I/O isolated from asyncio via thread-safe queues, 2-byte PCM16 spillover alignment & optional WebRTC AEC3 (0.815 ms/frame — 2.5% of 32 ms budget)",
+        "Echo-resistant barge-in gate: onset blanking, adaptive RMS, Deepgram interim delta-novelty, TranscriptValidator & LRU word-boundary de-echo (3.33 ms → 0.053 ms/call, 63× faster)",
+        "Bounded producer/consumer LLM → 2-tier clause chunker → TTS pipeline; verified by 105 passing pytest tests, ruff, and mypy",
       ],
       facts: [
-        { label: "Last Pushed", value: "Oct 26, 2026" },
-        { label: "Primary Code", value: "Python (209 KB)" },
-        { label: "Pipeline", value: "STT → VAD → LLM → TTS" },
-        { label: "Audio", value: "Optional WebRTC AEC3" },
+        { label: "Warm TTFA", value: "702 ms → 231 ms (~67%)" },
+        { label: "De-Echo Speedup", value: "63× (3.33 → 0.053 ms)" },
+        { label: "AEC3 CPU Cost", value: "0.815 ms / 32 ms frame" },
+        { label: "Quality Checks", value: "105 pytest · ruff · mypy" },
       ],
       languages: [{ name: "Python", bytes: 209569, color: "#7aa36b" }],
       links: [
@@ -319,7 +319,7 @@ window.SITE_DATA = {
     {
       num: "05",
       title:
-        "Voice-Agent — Sub-500ms Deepgram WS + Silero VAD + Groq streaming pipeline",
+        "Voice-Agent — Full-duplex Deepgram nova-3 + Silero VAD v5 + Groq + Cartesia pipeline (702→231 ms TTFA, 63× de-echo, 105 pytest)",
       meta: "26 Oct 2026 · Anantctrl",
       badge: "Python",
       url: "https://github.com/Anantctrl/Voice-Agent",

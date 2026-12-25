@@ -162,7 +162,7 @@
             <span>${p.publicRepos} public repos · ${p.followers} followers · ${p.stars} stars</span>
           </div>
           <p>Building AI agents, real-time voice pipelines, full-stack systems, and algorithmic solvers.</p>
-          <p>Across ${p.publicRepos} public repositories on GitHub, the work spans a mission-critical Spring Boot + React command platform (<strong>CMP</strong>), a sub-500ms voice AI agent (<strong>Voice-Agent</strong>), a Dockerized NestJS REST API (<strong>Docker_experiment</strong>), a ReAct tool-calling agent, and a 2×2×2 Rubik's Cube 3D solver.</p>
+          <p>Across ${p.publicRepos} public repositories on GitHub, the work spans a mission-critical Spring Boot + React command platform (<strong>CMP</strong>), a full-duplex <strong>Voice-Agent</strong> (702→231 ms warm TTFA, WebRTC AEC3, 63× faster echo filtering, 105 passing tests), a Dockerized NestJS REST API (<strong>Docker_experiment</strong>), a ReAct tool-calling agent, and a 2×2×2 Rubik's Cube 3D solver.</p>
           <p>${p.contributionsLastYear} contributions in the last year · Joined GitHub in September 2024 · Achievements: ${p.achievements.map((a) => esc(a.name)).join(", ")}.</p>
         </div>
 
