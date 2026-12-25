@@ -1,5 +1,6 @@
 // Cassette deck audio engine: plays real MP3 tracks for Tapes A-D with smooth
 // crossfading, seamless looping, and Web Audio synthesized mechanical clicks.
+// Audio files are loaded on demand (preload="none") so they never slow down page navigation.
 
 window.TapeAudio = (() => {
   const TRACKS = {
@@ -48,13 +49,13 @@ window.TapeAudio = (() => {
     const el = new Audio();
     el.src = track.src;
     el.loop = true;
-    el.preload = "auto";
+    el.preload = "none";
     el.volume = 0;
     elements[id] = el;
     return el;
   }
 
-  function fadeVolume(id, target, durationMs = 450) {
+  function fadeVolume(id, target, durationMs = 420) {
     const el = elements[id];
     if (!el) return;
     if (fadeTimers[id]) {
@@ -86,28 +87,30 @@ window.TapeAudio = (() => {
   }
 
   function syncAudio() {
-    Object.keys(TRACKS).forEach((id) => {
-      const el = getAudioEl(id);
-      if (!el) return;
-      const shouldPlay = enabled && playing && id === currentTapeId;
+    if (!enabled) {
+      // Only pause elements that have already been created
+      Object.keys(elements).forEach((id) => fadeVolume(id, 0, 260));
+      return;
+    }
 
+    Object.keys(TRACKS).forEach((id) => {
+      const shouldPlay = enabled && playing && id === currentTapeId;
       if (shouldPlay) {
+        const el = getAudioEl(id);
+        if (!el) return;
         const p = el.play();
         if (p && typeof p.then === "function") {
           p.then(() => {
-            fadeVolume(id, TRACKS[id].volume, 480);
+            fadeVolume(id, TRACKS[id].volume, 420);
           }).catch(() => {});
         } else {
-          fadeVolume(id, TRACKS[id].volume, 480);
+          fadeVolume(id, TRACKS[id].volume, 420);
         }
-      } else {
-        fadeVolume(id, 0, 320);
+      } else if (elements[id]) {
+        fadeVolume(id, 0, 280);
       }
     });
   }
-
-  // Preload all 4 tracks for instant tape switching
-  Object.keys(TRACKS).forEach((id) => getAudioEl(id));
 
   return {
     getTrackName(id) {
@@ -141,7 +144,6 @@ window.TapeAudio = (() => {
       if (ac.state === "suspended") ac.resume();
       const now = ac.currentTime;
 
-      // Tactile deck switch thump
       const osc = ac.createOscillator();
       const g = ac.createGain();
       osc.type = "sine";
@@ -154,7 +156,6 @@ window.TapeAudio = (() => {
       osc.start(now);
       osc.stop(now + 0.085);
 
-      // Crisp latch click burst
       const len = Math.floor(ac.sampleRate * 0.028);
       const buf = ac.createBuffer(1, len, ac.sampleRate);
       const ch = buf.getChannelData(0);

@@ -250,7 +250,7 @@
               (p, i) => `
             <button type="button" class="card" data-project-index="${i}" data-in>
               <div class="card-art-wrap">
-                <img src="${esc(p.img)}" alt="${esc(p.title)} illustration" class="art" loading="lazy" />
+                <img src="${esc(p.img)}" alt="${esc(p.title)} illustration" class="art" decoding="async" />
               </div>
               <div class="card-meta">
                 <span class="code">${esc(p.code)}</span>
@@ -548,8 +548,8 @@
     playClick();
     syncPlaybackState();
 
-    // Eject current tape upward
-    await animateCassette(0, -170, 290, "cubic-bezier(0.55, 0.055, 0.675, 0.19)");
+    // Eject current tape upward quickly
+    await animateCassette(0, -170, 170, "cubic-bezier(0.55, 0.055, 0.675, 0.19)");
 
     activeId = target.id;
     syncDeckVisuals(target);
@@ -569,13 +569,13 @@
         if (h1 && h1.getBoundingClientRect().top > window.innerHeight * 0.6) {
           h1.scrollIntoView({ behavior: "smooth", block: "start" });
         }
-      }, 360);
-    } else {
-      window.scrollTo({ top: 0, behavior: "smooth" });
+      }, 220);
+    } else if (window.scrollY > 40) {
+      window.scrollTo({ top: 0, behavior: "auto" });
     }
 
-    // Drop new tape in with spring overshoot
-    await animateCassette(-170, 0, 560, "cubic-bezier(0.18, 1.32, 0.36, 1)");
+    // Drop new tape in with crisp spring overshoot
+    await animateCassette(-170, 0, 320, "cubic-bezier(0.18, 1.3, 0.36, 1)");
 
     isFast = false;
     isPlaying = true;
@@ -659,4 +659,24 @@
   renderSide(activeId);
   syncPlaybackState();
   requestAnimationFrame(tick);
+
+  // Quietly preload compact illustrations after initial paint so tape switches are instant
+  const preloadImages = () => {
+    const imgs = [
+      ...DATA.projects.map((p) => p.img),
+      "img/home_station.jpg",
+      "img/pubs_kissa.jpg",
+      "img/other_rooftop.jpg",
+    ];
+    imgs.forEach((src) => {
+      const i = new Image();
+      i.decoding = "async";
+      i.src = src;
+    });
+  };
+  if ("requestIdleCallback" in window) {
+    requestIdleCallback(preloadImages, { timeout: 1500 });
+  } else {
+    setTimeout(preloadImages, 600);
+  }
 })();

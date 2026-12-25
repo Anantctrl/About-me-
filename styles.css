@@ -228,6 +228,11 @@ button {
   transform-origin: 0 0;
   animation: spin 2.4s linear infinite;
   animation-play-state: paused;
+  will-change: transform;
+}
+
+#deckCassette {
+  will-change: transform;
 }
 
 .app.is-playing .reel-spin {
@@ -578,9 +583,10 @@ button {
   display: block;
   width: 100%;
   height: auto;
+  filter: brightness(1.035) contrast(1.03);
   mix-blend-mode: multiply;
-  mask-image: radial-gradient(74% 72%, #000 62%, rgba(0, 0, 0, 0) 100%);
-  -webkit-mask-image: radial-gradient(74% 72%, #000 62%, rgba(0, 0, 0, 0) 100%);
+  mask-image: radial-gradient(66% 64%, #000 52%, rgba(0, 0, 0, 0) 96%);
+  -webkit-mask-image: radial-gradient(66% 64%, #000 52%, rgba(0, 0, 0, 0) 96%);
 }
 
 .pubs-art {
@@ -897,8 +903,7 @@ dialog.sheet {
 }
 
 dialog.sheet::backdrop {
-  background: #1d1c198c;
-  backdrop-filter: blur(2px);
+  background: rgba(29, 28, 25, 0.58);
 }
 
 .sheet-inner {
