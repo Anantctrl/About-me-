@@ -1,0 +1,494 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>ransome_coder · Anantctrl</title>
+    <meta
+      name="description"
+      content="A cassette-deck portfolio for ransome_coder (Anantctrl), populated directly from GitHub repositories, commits, and profile activity."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=BIZ+UDPMincho&family=Caveat:wght@600;700&family=Courier+Prime:ital,wght@0,400;0,700;1,400&family=Short+Stack&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <!-- Shared hand-drawn SVG displacement filter -->
+    <svg class="svg-defs" aria-hidden="true" focusable="false">
+      <defs>
+        <filter id="wob" x="-5%" y="-5%" width="110%" height="110%">
+          <feTurbulence
+            type="fractalNoise"
+            baseFrequency="0.03"
+            numOctaves="2"
+            seed="7"
+            result="noise"
+          />
+          <feDisplacementMap in="SourceGraphic" in2="noise" scale="3.4" />
+        </filter>
+        <filter id="wob-soft" x="-4%" y="-4%" width="108%" height="108%">
+          <feTurbulence
+            type="fractalNoise"
+            baseFrequency="0.025"
+            numOctaves="2"
+            seed="11"
+            result="noise"
+          />
+          <feDisplacementMap in="SourceGraphic" in2="noise" scale="1.8" />
+        </filter>
+      </defs>
+    </svg>
+
+    <div class="app is-playing" id="app">
+      <!-- Left Sticky Cassette Deck Column -->
+      <aside class="deck-col" aria-label="Cassette deck navigation">
+        <div class="mark">
+          <a href="#home" class="mark-link" data-tape-link="home">
+            <span class="mark-name">ransome_coder</span>
+            <span class="jp mark-jp">電脳</span>
+          </a>
+          <button
+            type="button"
+            class="mute"
+            id="soundToggle"
+            aria-pressed="false"
+            aria-label="Toggle deck audio"
+          >
+            Sound off
+          </button>
+        </div>
+
+        <div class="deck" role="region" aria-label="TC-70 cassette player">
+          <svg
+            class="deck-svg"
+            viewBox="0 0 640 400"
+            role="img"
+            aria-labelledby="deckTitle"
+          >
+            <title id="deckTitle">Hand-drawn blue portable cassette player Tokyo TC-70</title>
+            <defs>
+              <!-- Cream speckles on blue chassis -->
+              <pattern
+                id="speck"
+                width="36"
+                height="36"
+                patternUnits="userSpaceOnUse"
+              >
+                <circle cx="5" cy="8" r="1.15" fill="#faf3e3" opacity="0.65" />
+                <circle cx="19" cy="4" r="0.8" fill="#faf3e3" opacity="0.55" />
+                <circle cx="29" cy="14" r="1.05" fill="#faf3e3" opacity="0.5" />
+                <circle cx="11" cy="23" r="0.9" fill="#faf3e3" opacity="0.6" />
+                <circle cx="26" cy="29" r="1.2" fill="#faf3e3" opacity="0.45" />
+                <circle cx="3" cy="31" r="0.7" fill="#faf3e3" opacity="0.5" />
+              </pattern>
+
+              <!-- Speaker grille dots -->
+              <pattern
+                id="grille"
+                width="13"
+                height="13"
+                patternUnits="userSpaceOnUse"
+              >
+                <circle cx="6.5" cy="6.5" r="2.3" fill="#1d1c19" />
+              </pattern>
+
+              <!-- Cassette bay clip -->
+              <clipPath id="win">
+                <rect x="336" y="136" width="248" height="158" rx="11" />
+              </clipPath>
+
+              <!-- Speaker hole clip -->
+              <clipPath id="spk">
+                <circle cx="172" cy="230" r="88" />
+              </clipPath>
+            </defs>
+
+            <!-- Handle -->
+            <path
+              d="M 102 108 Q 112 42 318 42 Q 528 42 540 108"
+              fill="none"
+              stroke="#1d1c19"
+              stroke-width="8"
+              stroke-linecap="round"
+              filter="url(#wob)"
+            />
+
+            <!-- Transport housing behind top buttons -->
+            <rect
+              x="316"
+              y="88"
+              width="278"
+              height="24"
+              rx="6"
+              fill="#2b2a25"
+              stroke="#1d1c19"
+              stroke-width="3"
+              filter="url(#wob-soft)"
+            />
+
+            <!-- Rubber feet -->
+            <rect x="52" y="378" width="96" height="12" rx="5" fill="#1d1c19" filter="url(#wob-soft)" />
+            <rect x="492" y="378" width="96" height="12" rx="5" fill="#1d1c19" filter="url(#wob-soft)" />
+
+            <!-- Main speckled blue body -->
+            <g filter="url(#wob)">
+              <rect
+                x="24"
+                y="98"
+                width="592"
+                height="284"
+                rx="32"
+                fill="#a1cde3"
+              />
+              <rect
+                x="24"
+                y="98"
+                width="592"
+                height="284"
+                rx="32"
+                fill="url(#speck)"
+              />
+              <rect
+                x="24"
+                y="98"
+                width="592"
+                height="284"
+                rx="32"
+                fill="none"
+                stroke="#1d1c19"
+                stroke-width="5"
+              />
+            </g>
+
+            <!-- Left circular speaker -->
+            <g filter="url(#wob-soft)">
+              <circle
+                cx="172"
+                cy="230"
+                r="104"
+                fill="#faf3e3"
+                stroke="#1d1c19"
+                stroke-width="3.8"
+              />
+              <circle
+                cx="172"
+                cy="230"
+                r="92"
+                fill="none"
+                stroke="#1d1c19"
+                stroke-width="1.6"
+                opacity="0.45"
+              />
+            </g>
+            <circle cx="172" cy="230" r="88" fill="url(#grille)" clip-path="url(#spk)" />
+
+            <!-- Model text below speaker -->
+            <text
+              x="172"
+              y="364"
+              text-anchor="middle"
+              class="deck-model"
+            >
+              東京 TC-70
+            </text>
+
+            <!-- Dark cassette well -->
+            <rect
+              x="326"
+              y="128"
+              width="268"
+              height="174"
+              rx="16"
+              fill="#2b2a25"
+              stroke="#1d1c19"
+              stroke-width="4"
+              filter="url(#wob-soft)"
+            />
+
+            <!-- Active cassette inside deck window -->
+            <g clip-path="url(#win)">
+              <g id="deckCassette">
+                <!-- Outer cassette shell -->
+                <rect
+                  id="deckShell"
+                  x="344"
+                  y="144"
+                  width="232"
+                  height="142"
+                  rx="9"
+                  fill="#2b2a25"
+                  stroke="#1d1c19"
+                  stroke-width="2.5"
+                />
+                <!-- Label card -->
+                <rect
+                  x="358"
+                  y="156"
+                  width="204"
+                  height="92"
+                  rx="6"
+                  fill="#faf3e3"
+                  stroke="#1d1c19"
+                  stroke-width="1.8"
+                />
+                <!-- Top colored band -->
+                <rect
+                  id="deckBand"
+                  x="358"
+                  y="156"
+                  width="204"
+                  height="30"
+                  rx="5"
+                  fill="#c4552d"
+                />
+                <rect
+                  id="deckBandSquare"
+                  x="358"
+                  y="174"
+                  width="204"
+                  height="12"
+                  fill="#c4552d"
+                />
+                <line
+                  x1="358"
+                  y1="186"
+                  x2="562"
+                  y2="186"
+                  stroke="#1d1c19"
+                  stroke-width="1.5"
+                />
+                <!-- Cassette band text -->
+                <text id="deckTapeTitle" x="370" y="177" class="deck-tape-title">
+                  A Home
+                </text>
+                <text
+                  id="deckTapeJp"
+                  x="550"
+                  y="176"
+                  text-anchor="end"
+                  class="deck-tape-jp"
+                >
+                  ようこそ
+                </text>
+
+                <!-- Inner reel window -->
+                <rect
+                  x="384"
+                  y="198"
+                  width="152"
+                  height="40"
+                  rx="18"
+                  fill="#2b2a25"
+                  stroke="#1d1c19"
+                  stroke-width="2"
+                />
+
+                <!-- Left spinning sprocket reel -->
+                <g class="reel reel-left" transform="translate(418, 218)">
+                  <g class="reel-spin">
+                    <circle r="15" fill="#faf3e3" />
+                    <circle r="6" fill="#2b2a25" />
+                    <rect x="-1.8" y="-13" width="3.6" height="6" rx="1" fill="#2b2a25" />
+                    <rect x="-1.8" y="7" width="3.6" height="6" rx="1" fill="#2b2a25" />
+                    <rect x="-1.8" y="-13" width="3.6" height="6" rx="1" fill="#2b2a25" transform="rotate(60)" />
+                    <rect x="-1.8" y="7" width="3.6" height="6" rx="1" fill="#2b2a25" transform="rotate(60)" />
+                    <rect x="-1.8" y="-13" width="3.6" height="6" rx="1" fill="#2b2a25" transform="rotate(120)" />
+                    <rect x="-1.8" y="7" width="3.6" height="6" rx="1" fill="#2b2a25" transform="rotate(120)" />
+                  </g>
+                </g>
+
+                <!-- Right spinning sprocket reel -->
+                <g class="reel reel-right" transform="translate(502, 218)">
+                  <g class="reel-spin">
+                    <circle r="15" fill="#faf3e3" />
+                    <circle r="6" fill="#2b2a25" />
+                    <rect x="-1.8" y="-13" width="3.6" height="6" rx="1" fill="#2b2a25" />
+                    <rect x="-1.8" y="7" width="3.6" height="6" rx="1" fill="#2b2a25" />
+                    <rect x="-1.8" y="-13" width="3.6" height="6" rx="1" fill="#2b2a25" transform="rotate(60)" />
+                    <rect x="-1.8" y="7" width="3.6" height="6" rx="1" fill="#2b2a25" transform="rotate(60)" />
+                    <rect x="-1.8" y="-13" width="3.6" height="6" rx="1" fill="#2b2a25" transform="rotate(120)" />
+                    <rect x="-1.8" y="7" width="3.6" height="6" rx="1" fill="#2b2a25" transform="rotate(120)" />
+                  </g>
+                </g>
+
+                <!-- Bottom tape head trapezoid -->
+                <path
+                  d="M 392 286 L 404 260 L 516 260 L 528 286 Z"
+                  fill="none"
+                  stroke="#faf3e3"
+                  stroke-width="1.8"
+                  opacity="0.7"
+                />
+                <circle cx="372" cy="272" r="3.5" fill="#faf3e3" opacity="0.85" />
+                <circle cx="548" cy="272" r="3.5" fill="#faf3e3" opacity="0.85" />
+                <circle cx="430" cy="274" r="3" fill="#faf3e3" opacity="0.45" />
+                <circle cx="490" cy="274" r="3" fill="#faf3e3" opacity="0.45" />
+              </g>
+
+              <!-- Glass reflection highlight -->
+              <path
+                d="M 340 136 L 420 136 L 340 218 Z"
+                fill="#ffffff"
+                opacity="0.06"
+              />
+            </g>
+
+            <!-- 3-digit mechanical counter -->
+            <rect
+              x="330"
+              y="320"
+              width="120"
+              height="44"
+              rx="6"
+              fill="#faf3e3"
+              stroke="#1d1c19"
+              stroke-width="3.2"
+              filter="url(#wob-soft)"
+            />
+            <text x="390" y="351" text-anchor="middle" class="deck-counter" id="deckCounter">
+              001
+            </text>
+
+            <!-- Playing LED indicator -->
+            <circle
+              cx="474"
+              cy="342"
+              r="8.5"
+              class="led"
+              stroke="#1d1c19"
+              stroke-width="3"
+            />
+
+            <!-- Decorative volume fader -->
+            <line
+              x1="502"
+              y1="342"
+              x2="588"
+              y2="342"
+              stroke="#1d1c19"
+              stroke-width="6"
+              stroke-linecap="round"
+            />
+            <rect
+              x="548"
+              y="324"
+              width="17"
+              height="36"
+              rx="4"
+              fill="#c4552d"
+              stroke="#1d1c19"
+              stroke-width="3"
+              id="faderKnob"
+              filter="url(#wob-soft)"
+            />
+          </svg>
+
+          <!-- Tactile hardware buttons sitting on top-right chassis -->
+          <div class="keys" role="group" aria-label="Transport controls">
+            <button
+              type="button"
+              class="key"
+              id="btnPrev"
+              aria-label="Previous tape"
+              title="Previous tape (Left arrow)"
+            >
+              <span class="cap">
+                <svg viewBox="0 0 24 16" aria-hidden="true">
+                  <path d="M12 2L3 8l9 6V2zm9 0l-9 6 9 6V2z" fill="currentColor" />
+                </svg>
+              </span>
+            </button>
+            <button
+              type="button"
+              class="key down"
+              id="btnPlay"
+              aria-label="Play"
+              aria-pressed="true"
+              title="Play"
+            >
+              <span class="cap">
+                <svg viewBox="0 0 20 16" aria-hidden="true">
+                  <path d="M5 1.5l13 6.5-13 6.5v-13z" fill="currentColor" />
+                </svg>
+              </span>
+            </button>
+            <button
+              type="button"
+              class="key"
+              id="btnStop"
+              aria-label="Stop"
+              aria-pressed="false"
+              title="Stop"
+            >
+              <span class="cap">
+                <svg viewBox="0 0 18 16" aria-hidden="true">
+                  <rect x="4" y="3" width="10" height="10" rx="1" fill="currentColor" />
+                </svg>
+              </span>
+            </button>
+            <button
+              type="button"
+              class="key"
+              id="btnNext"
+              aria-label="Next tape"
+              title="Next tape (Right arrow)"
+            >
+              <span class="cap">
+                <svg viewBox="0 0 24 16" aria-hidden="true">
+                  <path d="M3 2l9 6-9 6V2zm9 0l9 6-9 6V2z" fill="currentColor" />
+                </svg>
+              </span>
+            </button>
+          </div>
+        </div>
+
+        <!-- 2x2 Tilted Cassette Rack -->
+        <nav class="rack" id="rack" aria-label="Tapes"></nav>
+      </aside>
+
+      <!-- Right Scrollable Editorial Content Column -->
+      <main class="content" id="mainContent" tabindex="-1">
+        <div id="sideContainer"></div>
+
+        <footer class="foot">
+          <span>&copy; 2026 ransome_coder &middot; Anantctrl</span>
+          <span class="jp">電脳</span>
+          <a href="https://github.com/Anantctrl" target="_blank" rel="noopener noreferrer" class="foot-link">
+            github.com/Anantctrl
+          </a>
+          <p class="foot-credits">
+            Tape audio:
+            <a href="https://onsound.eu/" target="_blank" rel="noopener noreferrer">Power by Alex-Productions</a>
+            (CC BY 3.0) &middot;
+            <a href="https://incompetech.com/" target="_blank" rel="noopener noreferrer">Study and Relax by Kevin MacLeod</a>
+            (CC BY 3.0) &middot;
+            <a href="https://pixabay.com/music/lofi-lofi-cocktail-bar-568153/" target="_blank" rel="noopener noreferrer">Lofi Cocktail Bar by Alex Morgan</a>
+            (Pixabay) &middot;
+            <a href="https://soundcloud.com/artificial-music/" target="_blank" rel="noopener noreferrer">City Life by Artificial.Music</a>
+            (CC BY 3.0) &middot; Promoted by
+            <a href="https://www.chosic.com/free-music/all/" target="_blank" rel="noopener noreferrer">Chosic</a>
+          </p>
+        </footer>
+      </main>
+    </div>
+
+    <!-- Native modal dialog for project detail sheets -->
+    <dialog class="sheet" id="projectDialog" aria-labelledby="dialogTitle">
+      <div class="sheet-inner">
+        <div class="sheet-top">
+          <span class="sheet-code" id="dialogCode">B1</span>
+          <button type="button" class="sheet-close" id="dialogClose">Close</button>
+        </div>
+        <div id="dialogBody"></div>
+      </div>
+    </dialog>
+
+    <script src="data.js"></script>
+    <script src="audio.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
