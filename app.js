@@ -44,17 +44,45 @@
       : `Turn on music (${audio.getTrackName(activeId)})`;
   }
 
-  soundToggle.addEventListener("click", () => {
-    soundEnabled = !soundEnabled;
-    soundToggle.setAttribute("aria-pressed", String(soundEnabled));
-    soundToggle.textContent = soundEnabled ? "Sound on" : "Sound off";
-    if (audio) {
-      audio.setTape(activeId);
-      audio.setPlaying(isPlaying);
-      audio.setEnabled(soundEnabled);
-      if (soundEnabled) playClick();
+  function updateSoundUI(status, detail) {
+    if (status === "loading" && soundEnabled && isPlaying) {
+      soundToggle.textContent = "Loading…";
+      soundToggle.setAttribute("aria-pressed", "true");
+    } else if (status === "error") {
+      soundEnabled = false;
+      soundToggle.textContent = "Sound off";
+      soundToggle.setAttribute("aria-pressed", "false");
+      soundToggle.title = detail ? `Retry audio (${detail})` : "Retry audio";
+      return;
+    } else {
+      soundToggle.textContent = soundEnabled ? "Sound on" : "Sound off";
+      soundToggle.setAttribute("aria-pressed", String(soundEnabled));
     }
     updateSoundTooltip();
+  }
+
+  if (audio && typeof audio.onStatus === "function") {
+    audio.onStatus(updateSoundUI);
+  }
+
+  soundToggle.addEventListener("click", () => {
+    soundEnabled = !soundEnabled;
+    if (soundEnabled && !isPlaying) {
+      // Clicking Sound on while stopped automatically resumes playback so user hears music immediately
+      isPlaying = true;
+      appEl.classList.add("is-playing");
+      btnPlay.classList.add("down");
+      btnPlay.setAttribute("aria-pressed", "true");
+      btnStop.classList.remove("down");
+      btnStop.setAttribute("aria-pressed", "false");
+      const ghostText = rackEl.querySelector(".tape.in-deck .ghost-text");
+      if (ghostText) ghostText.textContent = "Now playing";
+    }
+    updateSoundUI(soundEnabled ? "loading" : "off");
+    if (audio) {
+      audio.configure(activeId, isPlaying, soundEnabled);
+      if (soundEnabled) playClick();
+    }
   });
 
   /* ===========================
@@ -96,7 +124,7 @@
     if (ghostText) {
       ghostText.textContent = isPlaying || isFast ? "Now playing" : "Paused";
     }
-    if (audio) audio.setPlaying(isPlaying);
+    if (audio) audio.configure(activeId, isPlaying, soundEnabled);
     updateSoundTooltip();
   }
 
@@ -553,7 +581,7 @@
 
     activeId = target.id;
     syncDeckVisuals(target);
-    if (audio) audio.setTape(activeId);
+    if (audio) audio.configure(activeId, isPlaying, soundEnabled);
     updateSoundTooltip();
     renderRack();
     renderSide(activeId);

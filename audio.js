@@ -1,28 +1,31 @@
-// Cassette deck audio engine: plays real MP3 tracks for Tapes A-D with smooth
-// crossfading, seamless looping, and Web Audio synthesized mechanical clicks.
-// Audio files are loaded on demand (preload="none") so they never slow down page navigation.
+// Bulletproof cassette deck audio engine:
+// - Uses a real DOM <audio> element (preload="none", playsinline, loop)
+// - Stores playback positions per tape so switching away and back resumes cleanly
+// - Uses a monotonic request token so rapid clicks/switches never race
+// - Reports buffering/playing/error state back to the UI (no silent swallowing)
+// - Plays subtle Web Audio mechanical clicks on deck transport actions
 
 window.TapeAudio = (() => {
   const TRACKS = {
     home: {
       name: "Crossroads — Purrple Cat",
       src: "sound/tape-home.mp3?v=3",
-      volume: 0.72,
+      volume: 0.75,
     },
     projects: {
       name: "Study and Relax — Kevin MacLeod",
       src: "sound/tape-projects.mp3?v=2",
-      volume: 0.72,
+      volume: 0.75,
     },
     activity: {
       name: "Lofi Cocktail Bar — Alex Morgan",
       src: "sound/tape-activity.mp3?v=2",
-      volume: 0.72,
+      volume: 0.75,
     },
     other: {
       name: "City Life — Artificial.Music",
       src: "sound/tape-other.mp3?v=2",
-      volume: 0.72,
+      volume: 0.75,
     },
   };
 
@@ -30,9 +33,73 @@ window.TapeAudio = (() => {
   let enabled = false;
   let playing = true;
   let currentTapeId = "home";
+  let opToken = 0;
+  let fadeTimer = null;
+  let statusCallback = null;
+  const savedTimes = {};
 
-  const elements = {};
-  const fadeTimers = {};
+  // Single real DOM <audio> element for rock-solid cross-browser reliability
+  const player = document.createElement("audio");
+  player.id = "tapeAudio";
+  player.loop = true;
+  player.preload = "none";
+  player.playsInline = true;
+  player.volume = 0.75;
+  player.hidden = true;
+  document.body.appendChild(player);
+
+  let loadedTapeId = null;
+
+  function emitStatus(status, detail) {
+    if (typeof statusCallback === "function") {
+      statusCallback(status, detail);
+    }
+  }
+
+  player.addEventListener("playing", () => {
+    if (enabled && playing) emitStatus("playing");
+  });
+
+  player.addEventListener("waiting", () => {
+    if (enabled && playing) emitStatus("loading");
+  });
+
+  player.addEventListener("error", () => {
+    if (enabled && playing) {
+      const code = player.error ? player.error.code : "unknown";
+      console.warn("[TapeAudio] playback error:", code, player.src);
+      emitStatus("error", `Audio error (${code})`);
+    }
+  });
+
+  function clearFade() {
+    if (fadeTimer !== null) {
+      clearInterval(fadeTimer);
+      fadeTimer = null;
+    }
+  }
+
+  function fadeTo(targetVol, durationMs, onDone) {
+    clearFade();
+    const startVol = player.volume;
+    const delta = targetVol - startVol;
+    if (Math.abs(delta) < 0.01 || durationMs <= 0) {
+      player.volume = Math.max(0, Math.min(1, targetVol));
+      if (onDone) onDone();
+      return;
+    }
+    const steps = Math.max(1, Math.round(durationMs / 25));
+    let i = 0;
+    fadeTimer = setInterval(() => {
+      i += 1;
+      const t = Math.min(1, i / steps);
+      player.volume = Math.max(0, Math.min(1, startVol + delta * t));
+      if (i >= steps) {
+        clearFade();
+        if (onDone) onDone();
+      }
+    }, 25);
+  }
 
   function ensureContext() {
     if (ctx) return ctx;
@@ -42,74 +109,67 @@ window.TapeAudio = (() => {
     return ctx;
   }
 
-  function getAudioEl(id) {
-    if (elements[id]) return elements[id];
-    const track = TRACKS[id];
-    if (!track) return null;
-    const el = new Audio();
-    el.src = track.src;
-    el.loop = true;
-    el.preload = "none";
-    el.volume = 0;
-    elements[id] = el;
-    return el;
-  }
+  function applyState() {
+    const token = ++opToken;
+    const track = TRACKS[currentTapeId] || TRACKS.home;
 
-  function fadeVolume(id, target, durationMs = 420) {
-    const el = elements[id];
-    if (!el) return;
-    if (fadeTimers[id]) {
-      clearInterval(fadeTimers[id]);
-      delete fadeTimers[id];
+    // Remember current position before switching or pausing
+    if (loadedTapeId && Number.isFinite(player.currentTime) && player.currentTime > 0) {
+      savedTimes[loadedTapeId] = player.currentTime;
     }
 
-    const start = el.volume;
-    const delta = target - start;
-    if (Math.abs(delta) < 0.005) {
-      el.volume = Math.max(0, Math.min(1, target));
-      if (target === 0 && !el.paused) el.pause();
+    if (!enabled || !playing) {
+      fadeTo(0, 180, () => {
+        if (token !== opToken) return;
+        player.pause();
+        player.volume = track.volume;
+      });
+      emitStatus("off");
       return;
     }
 
-    const steps = Math.max(1, Math.round(durationMs / 25));
-    let count = 0;
-    fadeTimers[id] = setInterval(() => {
-      count += 1;
-      const t = Math.min(1, count / steps);
-      const eased = t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
-      el.volume = Math.max(0, Math.min(1, start + delta * eased));
-      if (count >= steps) {
-        clearInterval(fadeTimers[id]);
-        delete fadeTimers[id];
-        if (target === 0 && !el.paused) el.pause();
+    // Load new track if needed
+    const needsSwitch = loadedTapeId !== currentTapeId;
+    if (needsSwitch) {
+      clearFade();
+      player.pause();
+      loadedTapeId = currentTapeId;
+      player.src = track.src;
+      player.load();
+      const resumeAt = savedTimes[currentTapeId] || 0;
+      if (resumeAt > 0.5) {
+        const restore = () => {
+          if (token !== opToken) return;
+          try {
+            player.currentTime = Math.min(resumeAt, Math.max(0, (player.duration || resumeAt) - 1));
+          } catch (_) {}
+        };
+        if (player.readyState >= 1) restore();
+        else player.addEventListener("loadedmetadata", restore, { once: true });
       }
-    }, 25);
-  }
-
-  function syncAudio() {
-    if (!enabled) {
-      // Only pause elements that have already been created
-      Object.keys(elements).forEach((id) => fadeVolume(id, 0, 260));
-      return;
     }
 
-    Object.keys(TRACKS).forEach((id) => {
-      const shouldPlay = enabled && playing && id === currentTapeId;
-      if (shouldPlay) {
-        const el = getAudioEl(id);
-        if (!el) return;
-        const p = el.play();
-        if (p && typeof p.then === "function") {
-          p.then(() => {
-            fadeVolume(id, TRACKS[id].volume, 420);
-          }).catch(() => {});
-        } else {
-          fadeVolume(id, TRACKS[id].volume, 420);
-        }
-      } else if (elements[id]) {
-        fadeVolume(id, 0, 280);
-      }
-    });
+    // Set audible volume immediately (never leave stuck at 0!)
+    player.volume = track.volume;
+    emitStatus(player.readyState >= 3 ? "playing" : "loading");
+
+    const playPromise = player.play();
+    if (playPromise && typeof playPromise.then === "function") {
+      playPromise
+        .then(() => {
+          if (token !== opToken) return;
+          player.volume = track.volume;
+          emitStatus("playing");
+        })
+        .catch((err) => {
+          if (token !== opToken) return;
+          // Ignore harmless AbortError caused by rapid switching
+          if (err && err.name === "AbortError") return;
+          console.warn("[TapeAudio] play() rejected:", err);
+          enabled = false;
+          emitStatus("error", err && err.name ? err.name : "Playback blocked");
+        });
+    }
   }
 
   return {
@@ -117,31 +177,38 @@ window.TapeAudio = (() => {
       return (TRACKS[id] || TRACKS.home).name;
     },
 
-    setEnabled(val) {
-      enabled = Boolean(val);
+    onStatus(fn) {
+      statusCallback = fn;
+    },
+
+    configure(tapeId, isPlaying, isEnabled) {
+      if (TRACKS[tapeId]) currentTapeId = tapeId;
+      playing = Boolean(isPlaying);
+      enabled = Boolean(isEnabled);
       if (enabled) {
         const ac = ensureContext();
-        if (ac && ac.state === "suspended") ac.resume();
+        if (ac && ac.state === "suspended") ac.resume().catch(() => {});
       }
-      syncAudio();
+      applyState();
+    },
+
+    setEnabled(val) {
+      this.configure(currentTapeId, playing, val);
     },
 
     setPlaying(val) {
-      playing = Boolean(val);
-      syncAudio();
+      this.configure(currentTapeId, val, enabled);
     },
 
     setTape(id) {
-      if (!TRACKS[id]) return;
-      currentTapeId = id;
-      syncAudio();
+      this.configure(id, playing, enabled);
     },
 
     playClick() {
       if (!enabled) return;
       const ac = ensureContext();
       if (!ac) return;
-      if (ac.state === "suspended") ac.resume();
+      if (ac.state === "suspended") ac.resume().catch(() => {});
       const now = ac.currentTime;
 
       const osc = ac.createOscillator();
