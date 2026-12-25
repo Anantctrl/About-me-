@@ -4,8 +4,8 @@
 window.TapeAudio = (() => {
   const TRACKS = {
     home: {
-      name: "Extreme Trap Racing Music | Power — Alex-Productions",
-      src: "sound/tape-home.mp3?v=2",
+      name: "Crossroads — Purrple Cat",
+      src: "sound/tape-home.mp3?v=3",
       volume: 0.72,
     },
     projects: {

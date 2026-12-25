@@ -12,7 +12,7 @@ An analog cassette-deck portfolio website built for **ransome_coder** ([github.c
 
 ## Audio Credits
 
-- **Tape A (Home):** *Extreme Trap Racing Music | Power* by Alex-Productions — https://onsound.eu/ (CC BY 3.0, promoted by https://www.chosic.com/free-music/all/)
+- **Tape A (Home):** *Crossroads* by Purrple Cat — https://purrplecat.com/ (CC BY-SA 3.0, promoted by https://www.chosic.com/free-music/all/)
 - **Tape B (Projects):** *Study and Relax* by Kevin MacLeod — https://incompetech.com/ (CC BY 3.0, promoted by https://www.chosic.com/free-music/all/)
 - **Tape C (Activity):** *Lofi Cocktail Bar* by Alex Morgan — https://pixabay.com/music/lofi-lofi-cocktail-bar-568153/ (Pixabay Content License)
 - **Tape D (Other):** *City Life* by Artificial.Music — https://soundcloud.com/artificial-music/ (CC BY 3.0, promoted by https://www.chosic.com/free-music/all/)
