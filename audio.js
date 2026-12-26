@@ -1,31 +1,32 @@
-// Bulletproof cassette deck audio engine:
-// - Uses a real DOM <audio> element (preload="none", playsinline, loop)
-// - Stores playback positions per tape so switching away and back resumes cleanly
-// - Uses a monotonic request token so rapid clicks/switches never race
-// - Reports buffering/playing/error state back to the UI (no silent swallowing)
-// - Plays subtle Web Audio mechanical clicks on deck transport actions
+// Fast, reliable cassette deck audio engine:
+// - 4 real DOM <audio> elements mounted in a hidden container (loop, playsinline)
+// - Smart sequential background preloader: loads the active tape FIRST after paint,
+//   then the other 3 compact (~1-1.7 MB) tracks one-by-one so images never lag
+//   and clicking Sound on / switching tapes plays instantaneously
+// - Monotonic token guard eliminates rapid-click / swap race conditions
+// - Subtle Web Audio mechanical latch click on deck buttons
 
 window.TapeAudio = (() => {
   const TRACKS = {
     home: {
       name: "Crossroads — Purrple Cat",
-      src: "sound/tape-home.mp3?v=3",
-      volume: 0.75,
+      src: "sound/tape-home.mp3?v=5",
+      volume: 0.85,
     },
     projects: {
       name: "Study and Relax — Kevin MacLeod",
-      src: "sound/tape-projects.mp3?v=2",
-      volume: 0.75,
+      src: "sound/tape-projects.mp3?v=5",
+      volume: 0.9,
     },
     activity: {
       name: "Lofi Cocktail Bar — Alex Morgan",
-      src: "sound/tape-activity.mp3?v=2",
-      volume: 0.75,
+      src: "sound/tape-activity.mp3?v=5",
+      volume: 0.78,
     },
     other: {
       name: "City Life — Artificial.Music",
-      src: "sound/tape-other.mp3?v=2",
-      volume: 0.75,
+      src: "sound/tape-other.mp3?v=5",
+      volume: 0.85,
     },
   };
 
@@ -34,71 +35,55 @@ window.TapeAudio = (() => {
   let playing = true;
   let currentTapeId = "home";
   let opToken = 0;
-  let fadeTimer = null;
   let statusCallback = null;
-  const savedTimes = {};
+  let preloadStarted = false;
 
-  // Single real DOM <audio> element for rock-solid cross-browser reliability
-  const player = document.createElement("audio");
-  player.id = "tapeAudio";
-  player.loop = true;
-  player.preload = "none";
-  player.playsInline = true;
-  player.volume = 0.75;
-  player.hidden = true;
-  document.body.appendChild(player);
+  const pool = document.createElement("div");
+  pool.id = "audioPool";
+  pool.hidden = true;
+  document.body.appendChild(pool);
 
-  let loadedTapeId = null;
+  const elements = {};
+
+  function getPlayer(id) {
+    if (elements[id]) return elements[id];
+    const track = TRACKS[id];
+    if (!track) return null;
+    const el = document.createElement("audio");
+    el.id = `tapeAudio-${id}`;
+    el.src = track.src;
+    el.loop = true;
+    el.preload = "none";
+    el.playsInline = true;
+    el.volume = track.volume;
+
+    el.addEventListener("playing", () => {
+      if (enabled && playing && id === currentTapeId) {
+        emitStatus("playing");
+      }
+    });
+    el.addEventListener("waiting", () => {
+      if (enabled && playing && id === currentTapeId) {
+        emitStatus("loading");
+      }
+    });
+    el.addEventListener("error", () => {
+      if (enabled && playing && id === currentTapeId) {
+        const code = el.error ? el.error.code : "unknown";
+        console.warn("[TapeAudio] playback error:", code, el.src);
+        emitStatus("error", `Audio error (${code})`);
+      }
+    });
+
+    pool.appendChild(el);
+    elements[id] = el;
+    return el;
+  }
 
   function emitStatus(status, detail) {
     if (typeof statusCallback === "function") {
       statusCallback(status, detail);
     }
-  }
-
-  player.addEventListener("playing", () => {
-    if (enabled && playing) emitStatus("playing");
-  });
-
-  player.addEventListener("waiting", () => {
-    if (enabled && playing) emitStatus("loading");
-  });
-
-  player.addEventListener("error", () => {
-    if (enabled && playing) {
-      const code = player.error ? player.error.code : "unknown";
-      console.warn("[TapeAudio] playback error:", code, player.src);
-      emitStatus("error", `Audio error (${code})`);
-    }
-  });
-
-  function clearFade() {
-    if (fadeTimer !== null) {
-      clearInterval(fadeTimer);
-      fadeTimer = null;
-    }
-  }
-
-  function fadeTo(targetVol, durationMs, onDone) {
-    clearFade();
-    const startVol = player.volume;
-    const delta = targetVol - startVol;
-    if (Math.abs(delta) < 0.01 || durationMs <= 0) {
-      player.volume = Math.max(0, Math.min(1, targetVol));
-      if (onDone) onDone();
-      return;
-    }
-    const steps = Math.max(1, Math.round(durationMs / 25));
-    let i = 0;
-    fadeTimer = setInterval(() => {
-      i += 1;
-      const t = Math.min(1, i / steps);
-      player.volume = Math.max(0, Math.min(1, startVol + delta * t));
-      if (i >= steps) {
-        clearFade();
-        if (onDone) onDone();
-      }
-    }, 25);
   }
 
   function ensureContext() {
@@ -109,61 +94,71 @@ window.TapeAudio = (() => {
     return ctx;
   }
 
-  function applyState() {
-    const token = ++opToken;
-    const track = TRACKS[currentTapeId] || TRACKS.home;
-
-    // Remember current position before switching or pausing
-    if (loadedTapeId && Number.isFinite(player.currentTime) && player.currentTime > 0) {
-      savedTimes[loadedTapeId] = player.currentTime;
+  // Sequentially preload tracks so the active tape finishes first and
+  // zero parallel range requests fight each other or slow down images.
+  function preloadSequentially(order) {
+    if (order.length === 0) return;
+    const id = order[0];
+    const rest = order.slice(1);
+    const el = getPlayer(id);
+    if (!el) {
+      preloadSequentially(rest);
+      return;
+    }
+    if (el.readyState >= 3) {
+      preloadSequentially(rest);
+      return;
     }
 
+    let advanced = false;
+    const next = () => {
+      if (advanced) return;
+      advanced = true;
+      preloadSequentially(rest);
+    };
+
+    el.addEventListener("canplaythrough", next, { once: true });
+    el.addEventListener("error", next, { once: true });
+    el.preload = "auto";
+    el.load();
+    // Move to the next track after 4.5s max even on slow networks
+    setTimeout(next, 4500);
+  }
+
+  function applyState() {
+    const token = ++opToken;
+
+    // Pause all non-active tracks immediately
+    Object.keys(elements).forEach((id) => {
+      const el = elements[id];
+      if (!enabled || !playing || id !== currentTapeId) {
+        if (!el.paused) el.pause();
+      }
+    });
+
     if (!enabled || !playing) {
-      fadeTo(0, 180, () => {
-        if (token !== opToken) return;
-        player.pause();
-        player.volume = track.volume;
-      });
       emitStatus("off");
       return;
     }
 
-    // Load new track if needed
-    const needsSwitch = loadedTapeId !== currentTapeId;
-    if (needsSwitch) {
-      clearFade();
-      player.pause();
-      loadedTapeId = currentTapeId;
-      player.src = track.src;
-      player.load();
-      const resumeAt = savedTimes[currentTapeId] || 0;
-      if (resumeAt > 0.5) {
-        const restore = () => {
-          if (token !== opToken) return;
-          try {
-            player.currentTime = Math.min(resumeAt, Math.max(0, (player.duration || resumeAt) - 1));
-          } catch (_) {}
-        };
-        if (player.readyState >= 1) restore();
-        else player.addEventListener("loadedmetadata", restore, { once: true });
-      }
-    }
+    const track = TRACKS[currentTapeId] || TRACKS.home;
+    const activeEl = getPlayer(currentTapeId);
+    if (!activeEl) return;
 
-    // Set audible volume immediately (never leave stuck at 0!)
-    player.volume = track.volume;
-    emitStatus(player.readyState >= 3 ? "playing" : "loading");
+    activeEl.preload = "auto";
+    activeEl.volume = track.volume;
+    emitStatus(activeEl.readyState >= 3 ? "playing" : "loading");
 
-    const playPromise = player.play();
+    const playPromise = activeEl.play();
     if (playPromise && typeof playPromise.then === "function") {
       playPromise
         .then(() => {
           if (token !== opToken) return;
-          player.volume = track.volume;
+          activeEl.volume = track.volume;
           emitStatus("playing");
         })
         .catch((err) => {
           if (token !== opToken) return;
-          // Ignore harmless AbortError caused by rapid switching
           if (err && err.name === "AbortError") return;
           console.warn("[TapeAudio] play() rejected:", err);
           enabled = false;
@@ -179,6 +174,17 @@ window.TapeAudio = (() => {
 
     onStatus(fn) {
       statusCallback = fn;
+    },
+
+    preloadAll(priorityId) {
+      if (preloadStarted) return;
+      preloadStarted = true;
+      const allIds = Object.keys(TRACKS);
+      const order = [
+        ...(TRACKS[priorityId] ? [priorityId] : []),
+        ...allIds.filter((id) => id !== priorityId),
+      ];
+      preloadSequentially(order);
     },
 
     configure(tapeId, isPlaying, isEnabled) {

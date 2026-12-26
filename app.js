@@ -688,8 +688,9 @@
   syncPlaybackState();
   requestAnimationFrame(tick);
 
-  // Quietly preload compact illustrations after initial paint so tape switches are instant
-  const preloadImages = () => {
+  // Quietly preload compact illustrations and then sequentially preload the
+  // compressed MP3 tracks (active tape first) so playback is instant with zero lag.
+  const preloadMedia = () => {
     const imgs = [
       ...DATA.projects.map((p) => p.img),
       "img/home_station.jpg",
@@ -701,10 +702,13 @@
       i.decoding = "async";
       i.src = src;
     });
+    if (audio && typeof audio.preloadAll === "function") {
+      setTimeout(() => audio.preloadAll(activeId), 350);
+    }
   };
   if ("requestIdleCallback" in window) {
-    requestIdleCallback(preloadImages, { timeout: 1500 });
+    requestIdleCallback(preloadMedia, { timeout: 1200 });
   } else {
-    setTimeout(preloadImages, 600);
+    setTimeout(preloadMedia, 450);
   }
 })();
