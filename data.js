@@ -92,20 +92,12 @@ window.SITE_DATA = {
 
   highlights: [
     {
-      title: "B.Tech (3rd Year) · CGPA 8.01",
+      title: "B.Tech — 3rd Year",
       meta: "Bharati Vidyapeeth College of Engineering · Pune",
     },
     {
-      title: "Voice-Agent — Real-Time Voice AI",
-      meta: "Python · 702→231 ms TTFA · 63× de-echo · 105 tests",
-    },
-    {
-      title: "reACT-Tools-Agent — Modular AI Agent",
-      meta: "Python · Groq · Reason→Act→Observe · Offline tests",
-    },
-    {
-      title: "CMP — CopMap Platform",
-      meta: "Java · TypeScript · Dual-DB · 33 commits · Nov 2026",
+      title: "CGPA: 8.01",
+      meta: "English · Hindi",
     },
   ],
 

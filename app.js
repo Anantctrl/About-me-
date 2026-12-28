@@ -218,7 +218,7 @@
 
         <div class="two" data-in>
           <section>
-            <h2 class="h">Education &amp; highlights</h2>
+            <h2 class="h">Education</h2>
             <ul class="plain">
               ${DATA.highlights
                 .map(
