@@ -187,11 +187,14 @@
         <div class="intro" data-in>
           <div class="intro-meta">
             <span class="handle">@${esc(p.username)}</span>
-            <span>${p.publicRepos} public repos · ${p.followers} followers · ${p.stars} stars</span>
+            <span>${esc(p.alias)} · ${esc(p.location)}</span>
           </div>
-          <p>Building AI agents, real-time voice pipelines, full-stack systems, and algorithmic solvers.</p>
-          <p>Across ${p.publicRepos} public repositories on GitHub, the work spans a mission-critical Spring Boot + React command platform (<strong>CMP</strong>), a full-duplex <strong>Voice-Agent</strong> (702→231 ms warm TTFA, WebRTC AEC3, 63× faster echo filtering, 105 passing tests), a Dockerized NestJS REST API (<strong>Docker_experiment</strong>), a ReAct tool-calling agent, and a 2×2×2 Rubik's Cube 3D solver.</p>
-          <p>${p.contributionsLastYear} contributions in the last year · Joined GitHub in September 2024 · Achievements: ${p.achievements.map((a) => esc(a.name)).join(", ")}.</p>
+          <p><strong>${esc(p.education.degree)}</strong> at ${esc(p.education.college)} (<strong>CGPA ${esc(p.education.cgpa)}</strong>). Building Agentic AI, real-time voice pipelines, and full-stack software.</p>
+          <p>Key projects include a full-duplex <strong>Voice-Agent</strong> (702→231 ms warm TTFA, WebRTC AEC3, 63× faster echo filtering, 105 passing tests), a dual-DB Spring Boot + React command platform (<strong>CMP</strong>), a Dockerized NestJS REST API (<strong>Docker_experiment</strong>), a framework-free <strong>reACT-Tools-Agent</strong>, and a multi-agent <strong>Meta-AI Agent</strong>.</p>
+          <p>${p.publicRepos} public GitHub repos · ${p.contributionsLastYear} contributions last year · Languages: ${p.spokenLanguages.join(" & ")}.</p>
+          <ul class="skills" aria-label="Technical skills">
+            ${p.skills.map((s) => `<li>${esc(s)}</li>`).join("")}
+          </ul>
         </div>
 
         <div class="note-wrap" data-in>
@@ -215,7 +218,7 @@
 
         <div class="two" data-in>
           <section>
-            <h2 class="h">GitHub highlights</h2>
+            <h2 class="h">Education &amp; highlights</h2>
             <ul class="plain">
               ${DATA.highlights
                 .map(
@@ -230,15 +233,19 @@
           </section>
 
           <section>
-            <h2 class="h">On GitHub</h2>
+            <h2 class="h">Say hello</h2>
             <ul class="plain links">
               ${DATA.links
-                .map(
-                  (l) => `
+                .map((l) => {
+                  const attrs =
+                    l.external === false
+                      ? ""
+                      : ' target="_blank" rel="noopener noreferrer"';
+                  return `
                 <li>
-                  <a href="${esc(l.url)}" target="_blank" rel="noopener noreferrer">${esc(l.label)}</a>
-                </li>`
-                )
+                  <a href="${esc(l.url)}"${attrs}>${esc(l.label)}</a>
+                </li>`;
+                })
                 .join("")}
             </ul>
           </section>
@@ -292,11 +299,12 @@
         </div>
 
         <section data-in>
-          <h2 class="h">B-sides</h2>
+          <h2 class="h">B-sides &amp; more</h2>
           <ul class="tracks">
             ${DATA.bsides
-              .map(
-                (b) => `
+              .map((b) =>
+                b.url
+                  ? `
               <li>
                 <a href="${esc(b.url)}" target="_blank" rel="noopener noreferrer" class="track-row">
                   <span class="num">${esc(b.num)}</span>
@@ -306,6 +314,17 @@
                   </span>
                   <span class="track-end">${esc(b.meta)} ↗</span>
                 </a>
+              </li>`
+                  : `
+              <li>
+                <div class="track-row track-static">
+                  <span class="num">${esc(b.num)}</span>
+                  <span class="track-main">
+                    <span class="track-title">${esc(b.title)}</span>
+                    <span class="track-sub">${esc(b.desc)}</span>
+                  </span>
+                  <span class="track-end">${esc(b.meta)}</span>
+                </div>
               </li>`
               )
               .join("")}
@@ -374,19 +393,23 @@
 
         <div class="three" data-in>
           <section>
-            <h2 class="h">Profile</h2>
+            <h2 class="h">Profile &amp; contact</h2>
             <ul class="plain">
               <li>
                 <strong><a href="${esc(p.url)}" target="_blank" rel="noopener noreferrer">${esc(p.displayName)}</a></strong>
-                <span class="meta">@${esc(p.username)} · Joined ${esc(p.joined)}</span>
+                <span class="meta">@${esc(p.username)} · ${esc(p.alias)}</span>
               </li>
               <li>
-                <strong>${p.publicRepos} public repositories</strong>
-                <span class="meta">${p.contributionsLastYear} contributions last year</span>
+                <strong>${esc(p.education.degree)} · CGPA ${esc(p.education.cgpa)}</strong>
+                <span class="meta">${esc(p.education.college)}</span>
               </li>
               <li>
-                <strong>${p.followers} followers · ${p.following} following</strong>
-                <span class="meta">${p.stars} starred repositories</span>
+                <strong>${esc(p.location)}</strong>
+                <span class="meta">Languages: ${p.spokenLanguages.join(" · ")}</span>
+              </li>
+              <li>
+                <strong><a href="mailto:${esc(p.email)}">${esc(p.email)}</a></strong>
+                <span class="meta">${p.publicRepos} public repos · ${p.contributionsLastYear} contributions last year</span>
               </li>
             </ul>
           </section>

@@ -3,12 +3,36 @@
 
 window.SITE_DATA = {
   profile: {
-    displayName: "ransome_coder",
+    displayName: "Anant Gupta",
+    alias: "ransome_coder",
     username: "Anantctrl",
     url: "https://github.com/Anantctrl",
+    email: "anantgggmm@gmail.com",
+    location: "PCMC, Pune, India",
+    education: {
+      degree: "B.Tech — 3rd Year",
+      college: "Bharati Vidyapeeth College of Engineering",
+      cgpa: "8.01",
+    },
+    spokenLanguages: ["English", "Hindi"],
+    skills: [
+      "Agentic AI",
+      "Generative AI",
+      "Deep Learning",
+      "Machine Learning",
+      "NLP",
+      "LangChain",
+      "System Design",
+      "Python",
+      "Java",
+      "TypeScript",
+      "Asyncio",
+      "WebRTC",
+      "Docker",
+    ],
     avatar: "https://avatars.githubusercontent.com/u/182420927?v=4",
     hanko: "創",
-    hankoTitle: "ransome_coder (Anantctrl) · build & create",
+    hankoTitle: "Anant Gupta (@Anantctrl) · build & create",
     publicRepos: 9,
     followers: 2,
     following: 2,
@@ -68,30 +92,34 @@ window.SITE_DATA = {
 
   highlights: [
     {
-      title: "CMP — CopMap Platform",
-      meta: "Java · TypeScript · 33 commits · Nov 2026",
-    },
-    {
-      title: "Docker_experiment — Task Manager API",
-      meta: "TypeScript · NestJS · 15 commits · Nov 2026",
+      title: "B.Tech (3rd Year) · CGPA 8.01",
+      meta: "Bharati Vidyapeeth College of Engineering · Pune",
     },
     {
       title: "Voice-Agent — Real-Time Voice AI",
       meta: "Python · 702→231 ms TTFA · 63× de-echo · 105 tests",
     },
     {
-      title: "rubic-cube — 2×2×2 Optimal Solver",
-      meta: "Python · 3D viz · 1 fork · Sep 2026",
+      title: "CMP — CopMap Platform",
+      meta: "Java · TypeScript · Dual-DB · 33 commits · Nov 2026",
+    },
+    {
+      title: "Docker_experiment — Task Manager API",
+      meta: "TypeScript · NestJS · Prisma · 15 commits · Nov 2026",
     },
   ],
 
   links: [
+    {
+      label: "Email (anantgggmm@gmail.com)",
+      url: "mailto:anantgggmm@gmail.com",
+      external: false,
+    },
     { label: "GitHub Profile", url: "https://github.com/Anantctrl" },
     {
       label: "Repositories (9)",
       url: "https://github.com/Anantctrl?tab=repositories",
     },
-    { label: "Starred (3)", url: "https://github.com/Anantctrl?tab=stars" },
     { label: "CMP", url: "https://github.com/Anantctrl/CMP" },
     { label: "Voice-Agent", url: "https://github.com/Anantctrl/Voice-Agent" },
     {
@@ -249,33 +277,40 @@ window.SITE_DATA = {
     {
       num: "05",
       title: "reACT-Tools-Agent",
-      desc: "Minimal ReAct agent (Reason → Act → Observe) using Groq with loop detection & non-raising parser",
-      meta: "Python",
+      desc: "Framework-free Python ReAct agent (Reason → Act → Observe) with Groq API, custom tool & action registries, structured parsing, loop detection, retry handling & offline unit tests",
+      meta: "Python · Groq",
       url: "https://github.com/Anantctrl/reACT-Tools-Agent",
     },
     {
       num: "06",
+      title: "Meta-AI Agent",
+      desc: "Hierarchical multi-agent orchestrator delegating to a ReAct Agent, Chain-of-Thought Agent & dynamic Tool Agent (creates, updates, debugs & deletes tools) with Groq & Ollama",
+      meta: "Multi-Agent",
+      url: "",
+    },
+    {
+      num: "07",
       title: "Gaming-Website",
       desc: "Animated web project with custom background and hidden background switcher",
       meta: "CSS · HTML · JS",
       url: "https://github.com/Anantctrl/Gaming-Website",
     },
     {
-      num: "07",
+      num: "08",
       title: "lexinemo",
       desc: "Collaborative starter repository with simple lingo files",
       meta: "Repo",
       url: "https://github.com/Anantctrl/lexinemo",
     },
     {
-      num: "08",
+      num: "09",
       title: "Reverse-Engineering",
       desc: "Fork · Reverse engineer anything with agents, from app behavior down to native binaries",
       meta: "Fork",
       url: "https://github.com/Anantctrl/Reverse-Engineering",
     },
     {
-      num: "09",
+      num: "10",
       title: "Windows-MCP",
       desc: "Fork of CursorTouch/Windows-MCP · MCP server for computer use in Windows",
       meta: "Fork · Python",
