@@ -115,17 +115,11 @@ window.SITE_DATA = {
       url: "mailto:anantgggmm@gmail.com",
       external: false,
     },
-    { label: "GitHub Profile", url: "https://github.com/Anantctrl" },
-    { label: "Voice-Agent", url: "https://github.com/Anantctrl/Voice-Agent" },
     {
-      label: "reACT-Tools-Agent",
-      url: "https://github.com/Anantctrl/reACT-Tools-Agent",
+      label: "LinkedIn",
+      url: "https://www.linkedin.com/in/anant-gupta-148652308/",
     },
-    { label: "CMP", url: "https://github.com/Anantctrl/CMP" },
-    {
-      label: "Windows-MCP (fork)",
-      url: "https://github.com/Anantctrl/Windows-MCP",
-    },
+    { label: "GitHub", url: "https://github.com/Anantctrl" },
   ],
 
   projects: [
