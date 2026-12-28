@@ -190,7 +190,7 @@
             <span>${esc(p.alias)} · ${esc(p.location)}</span>
           </div>
           <p><strong>${esc(p.education.degree)}</strong> at ${esc(p.education.college)} (<strong>CGPA ${esc(p.education.cgpa)}</strong>). Building Agentic AI, real-time voice pipelines, and full-stack software.</p>
-          <p>Key projects include a full-duplex <strong>Voice-Agent</strong> (702→231 ms warm TTFA, WebRTC AEC3, 63× faster echo filtering, 105 passing tests), a dual-DB Spring Boot + React command platform (<strong>CMP</strong>), a Dockerized NestJS REST API (<strong>Docker_experiment</strong>), a framework-free <strong>reACT-Tools-Agent</strong>, and a multi-agent <strong>Meta-AI Agent</strong>.</p>
+          <p>Key projects include a full-duplex <strong>Voice-Agent</strong> (702→231 ms warm TTFA, WebRTC AEC3, 63× faster echo filtering, 105 passing tests), a framework-free <strong>reACT-Tools-Agent</strong> (Reason → Act → Observe, Groq API, loop detection &amp; offline tests), a hierarchical <strong>Meta-AI Agent</strong>, and a dual-DB Spring Boot + React command platform (<strong>CMP</strong>).</p>
           <p>${p.publicRepos} public GitHub repos · ${p.contributionsLastYear} contributions last year · Languages: ${p.spokenLanguages.join(" & ")}.</p>
           <ul class="skills" aria-label="Technical skills">
             ${p.skills.map((s) => `<li>${esc(s)}</li>`).join("")}
