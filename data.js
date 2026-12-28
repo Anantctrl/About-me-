@@ -157,31 +157,35 @@ window.SITE_DATA = {
     },
     {
       code: "B2",
-      tag: "Python · Asyncio · ONNX · WebRTC",
+      tag: "Python · Asyncio · Docker · Antigravity",
       title: "Voice-Agent",
       subtitle:
-        "Full-duplex voice AI pipeline — 702→231 ms warm TTFA, WebRTC AEC3, 63× faster de-echo & 105 tests",
+        "Full-duplex voice AI + Google Antigravity bridge — 702→231 ms TTFA, AckMessageQueue, 3-tier router & Docker",
       img: "img/proj_voice.jpg",
       summary:
-        "A full-duplex, streaming real-time voice AI engine (16 kHz mono PCM16, 32 ms / 512-sample frames) integrating Deepgram nova-3 STT, Silero VAD v5 (ONNX Runtime), Groq streaming LLM, and Cartesia (sonic-latest) / ElevenLabs TTS behind a generation-token (gen_id) cancellation engine that eliminates stale audio ('ghost voice') on barge-in. Built on a non-blocking PortAudio + asyncio architecture with structured turn tracing, rolling p50/p95 metrics, self-healing WebSocket reconnects, and skip-ahead lag bounding (≤ 0.5 s).",
+        "A full-duplex, streaming real-time voice AI engine (16 kHz mono PCM16, 32 ms frames) integrating Deepgram nova-3 STT, Silero VAD v5 (ONNX), Groq streaming LLM, and Cartesia (sonic-latest) / ElevenLabs TTS — now extended with a dedicated Google Antigravity bridge (local agy CLI, passive Stop hook, or separate Docker HTTP service), a hybrid 3-tier intent router, and an AckMessageQueue with leases, exponential backoff retries, and dead-lettering.",
       highlights: [
-        "Generation-token (gen_id) cancellation + Cartesia context_id multiplexing: measured 702 ms cold → 231 ms warm TTFA (~67% faster)",
-        "Multi-threaded PortAudio I/O isolated from asyncio via thread-safe queues, 2-byte PCM16 spillover alignment & optional WebRTC AEC3 (0.815 ms/frame — 2.5% of 32 ms budget)",
-        "Echo-resistant barge-in gate: onset blanking, adaptive RMS, Deepgram interim delta-novelty, TranscriptValidator & LRU word-boundary de-echo (3.33 ms → 0.053 ms/call, 63× faster)",
-        "Bounded producer/consumer LLM → 2-tier clause chunker → TTS pipeline; verified by 105 passing pytest tests, ruff, and mypy",
+        "Google Antigravity bridge + Docker Compose (Dockerfile.voice-agent & Dockerfile.antigravity) with /health, /ask, /reset, optional X-Bridge-Token auth & auto Groq fallback",
+        "Hybrid 3-tier router (0 ms regex fast paths → Groq strict json_schema → scored fallback) + AckMessageQueue (ACK/NACK, visibility leases, backoff retry, dead-letter & cached summaries)",
+        "Generation-token (gen_id) cancellation + Cartesia context_id multiplexing (702→231 ms warm TTFA), WebRTC AEC3 (0.815 ms/frame) & LRU word-boundary de-echo (63× faster)",
+        "486 KB Python codebase across 12 test modules (test_agent_bridge, test_message_queue, test_antigravity_service, test_hook_bridge, test_aec & more), ruff & mypy",
       ],
       facts: [
+        { label: "Last Pushed", value: "Dec 28, 2026 (PR #5)" },
+        { label: "Codebase", value: "Python (487 KB) + Docker" },
         { label: "Warm TTFA", value: "702 ms → 231 ms (~67%)" },
-        { label: "De-Echo Speedup", value: "63× (3.33 → 0.053 ms)" },
-        { label: "AEC3 CPU Cost", value: "0.815 ms / 32 ms frame" },
-        { label: "Quality Checks", value: "105 pytest · ruff · mypy" },
+        { label: "De-Echo / AEC3", value: "63× faster · 0.815 ms/frame" },
       ],
-      languages: [{ name: "Python", bytes: 209569, color: "#7aa36b" }],
+      languages: [{ name: "Python", bytes: 486698, color: "#7aa36b" }],
       links: [
         { label: "Repository", url: "https://github.com/Anantctrl/Voice-Agent" },
         {
           label: "Source Tree",
           url: "https://github.com/Anantctrl/Voice-Agent/tree/main/src",
+        },
+        {
+          label: "Tests",
+          url: "https://github.com/Anantctrl/Voice-Agent/tree/main/tests",
         },
       ],
     },
@@ -272,38 +276,39 @@ window.SITE_DATA = {
     {
       num: "01",
       title:
-        "CMP — fix: honor supervisor registration checkbox, eliminate dead code, and update security tests",
+        "Voice-Agent — Merge PR #5: Containerize voice-agent & antigravity-service, update Antigravity README",
+      meta: "28 Dec 2026 · ransome_coder",
+      badge: "PR #5",
+      url: "https://github.com/Anantctrl/Voice-Agent/commits/main",
+    },
+    {
+      num: "02",
+      title:
+        "Voice-Agent — Refactor agent adapters, add AckMessageQueue, TTS retry & hook dedup (PR #4)",
+      meta: "26 Dec 2026 · Anant",
+      badge: "PR #4",
+      url: "https://github.com/Anantctrl/Voice-Agent/commits/main",
+    },
+    {
+      num: "03",
+      title:
+        "CMP — fix: honor supervisor registration checkbox, eliminate dead code & update security tests",
       meta: "17 Nov 2026 · Anant",
       badge: "Java",
       url: "https://github.com/Anantctrl/CMP/commits/main",
     },
     {
-      num: "02",
+      num: "04",
       title:
-        "CMP — fix(docker): enable port 3000 CORS, configure nginx SPA routing, and support dynamic MySQL port",
+        "CMP — fix(docker): enable port 3000 CORS, configure nginx SPA routing & dynamic MySQL port",
       meta: "17 Nov 2026 · Anant",
       badge: "Docker",
       url: "https://github.com/Anantctrl/CMP/commits/main",
     },
     {
-      num: "03",
-      title:
-        "Voice-Agent — Full-duplex Deepgram nova-3 + Silero VAD v5 + Groq + Cartesia pipeline (702→231 ms TTFA, 63× de-echo, 105 pytest)",
-      meta: "26 Oct 2026 · Anantctrl",
-      badge: "Python",
-      url: "https://github.com/Anantctrl/Voice-Agent",
-    },
-    {
-      num: "04",
-      title: "Reverse-Engineering — Forked agentic reverse-engineering toolkit",
-      meta: "18 Oct 2026 · rea.tools",
-      badge: "Fork",
-      url: "https://github.com/Anantctrl/Reverse-Engineering",
-    },
-    {
       num: "05",
       title:
-        "reACT-Tools-Agent — Framework-free ReAct loop, resilient JSON parser, loop detection & human-in-the-loop ask_user",
+        "reACT-Tools-Agent — Framework-free ReAct loop, resilient JSON parser, loop detection & ask_user",
       meta: "12 Aug 2026 · Anantctrl",
       badge: "Python",
       url: "https://github.com/Anantctrl/reACT-Tools-Agent",
@@ -326,9 +331,9 @@ window.SITE_DATA = {
       },
       {
         name: "Python",
-        detail: "Voice-Agent, reACT-Tools-Agent, Meta-AI Agent",
+        detail: "Voice-Agent (487 KB), reACT-Tools-Agent, Meta-AI Agent",
         color: "#7aa36b",
-        bytes: 263738,
+        bytes: 540867,
       },
       {
         name: "JS · CSS · HTML",
@@ -338,7 +343,7 @@ window.SITE_DATA = {
       },
       {
         name: "Dockerfile",
-        detail: "CMP container stack",
+        detail: "CMP & Voice-Agent container stacks",
         color: "#6c6a62",
         bytes: 1281,
       },
