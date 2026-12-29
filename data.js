@@ -224,27 +224,44 @@ window.SITE_DATA = {
     },
     {
       code: "B4",
-      tag: "Python · Multi-Agent · Groq · Ollama",
+      tag: "Python · FastAPI · Vue.js · Multi-Agent",
       title: "Meta-AI Agent",
       subtitle:
-        "Hierarchical multi-agent orchestrator with ReAct, Chain-of-Thought & dynamic tool-building agents",
+        "Hierarchical multi-agent orchestrator with ReAct, CoT, dynamic Tool Agent, episodic memory, NVIDIA NIM & Vue UI",
       img: "img/proj_meta.jpg",
       summary:
-        "A multi-agent AI system designed to break complex queries into subtasks and delegate them to specialized agents. A central Meta Agent orchestrates execution across a ReAct Agent (tool-based operations), a Chain-of-Thought Agent (reasoning tasks), and a dedicated Tool Agent capable of dynamically creating, updating, debugging, or deleting tools when existing capabilities fall short or fail.",
+        "A full-stack multi-agent AI system extending Jeomon/Meta-Agent-with-More-Agents. A central Meta Agent breaks complex queries into subtasks and delegates them across a ReAct Agent, Chain-of-Thought Agent, and dynamic Tool Agent (generate, update, debug & install packages), backed by episodic memory, an intent router, FastAPI + WebSockets + SQLModel, and a 22-component Vue.js UI. Extended with a custom NVIDIA NIM inference client (ChatNvidia / deepseek-ai/deepseek-v4-pro) alongside Groq, Gemini, Mistral & Ollama.",
       highlights: [
-        "Hierarchical orchestration delegating subtasks across ReAct, Chain-of-Thought, and Tool agents",
-        "Dynamic Tool Agent creates, updates, debugs, or removes tools at runtime when existing tools fail",
-        "Supports user-defined agents, iterative execution, and configurable per-agent tool access",
-        "Built with Python, LLMs, Groq, Ollama, ReAct prompting, CoT reasoning & meta-prompting",
+        "4 specialized agents (Meta, ReAct, CoT & dynamic Tool Agent) with episodic memory (add/retrieve/update/replace) & intent routing",
+        "Custom ChatNvidia (NVIDIA NIM) OpenAI-compatible client supporting deepseek-ai/deepseek-v4-pro alongside Groq, Gemini, Mistral & Ollama",
+        "Full-stack FastAPI + WebSockets + SQLModel API (agent, conversation, integration, message, tool & user routes) + Vue.js UI (22 components)",
+        "Cleanly based on Jeomon/Meta-Agent-with-More-Agents with updated Groq, app, experimental, tools & QueryPanel workflows",
       ],
       facts: [
-        { label: "Architecture", value: "Multi-Agent Orchestrator" },
-        { label: "Providers", value: "Groq · Ollama · LLMs" },
-        { label: "Core Agents", value: "Meta · ReAct · CoT · Tool" },
-        { label: "Source", value: "Resume / local project" },
+        { label: "Last Pushed", value: "Dec 30, 2026" },
+        { label: "Agents", value: "Meta · ReAct · CoT · Tool" },
+        { label: "Providers", value: "NVIDIA NIM · Groq · Gemini · Mistral · Ollama" },
+        { label: "Backend / UI", value: "FastAPI + SQLModel · Vue.js" },
       ],
-      languages: [{ name: "Python", bytes: 1, color: "#7aa36b" }],
-      links: [],
+      languages: [
+        { name: "Python", bytes: 132608, color: "#7aa36b" },
+        { name: "Vue", bytes: 57139, color: "#a1cde3" },
+        { name: "JavaScript", bytes: 15770, color: "#e8c25a" },
+      ],
+      links: [
+        {
+          label: "Repository",
+          url: "https://github.com/Anantctrl/Meta-AI-agent-",
+        },
+        {
+          label: "Agents",
+          url: "https://github.com/Anantctrl/Meta-AI-agent-/tree/main/src/agent",
+        },
+        {
+          label: "Upstream",
+          url: "https://github.com/Jeomon/Meta-Agent-with-More-Agents",
+        },
+      ],
     },
   ],
 
@@ -276,13 +293,21 @@ window.SITE_DATA = {
     {
       num: "01",
       title:
+        "Meta-AI Agent — Add NVIDIA NIM provider (ChatNvidia), update Groq/app/experimental/tools & QueryPanel",
+      meta: "30 Dec 2026 · Anant",
+      badge: "Python",
+      url: "https://github.com/Anantctrl/Meta-AI-agent-",
+    },
+    {
+      num: "02",
+      title:
         "Voice-Agent — Merge PR #5: Containerize voice-agent & antigravity-service, update Antigravity README",
       meta: "28 Dec 2026 · ransome_coder",
       badge: "PR #5",
       url: "https://github.com/Anantctrl/Voice-Agent/commits/main",
     },
     {
-      num: "02",
+      num: "03",
       title:
         "Voice-Agent — Refactor agent adapters, add AckMessageQueue, TTS retry & hook dedup (PR #4)",
       meta: "26 Dec 2026 · Anant",
@@ -290,19 +315,11 @@ window.SITE_DATA = {
       url: "https://github.com/Anantctrl/Voice-Agent/commits/main",
     },
     {
-      num: "03",
+      num: "04",
       title:
         "CMP — fix: honor supervisor registration checkbox, eliminate dead code & update security tests",
       meta: "17 Nov 2026 · Anant",
       badge: "Java",
-      url: "https://github.com/Anantctrl/CMP/commits/main",
-    },
-    {
-      num: "04",
-      title:
-        "CMP — fix(docker): enable port 3000 CORS, configure nginx SPA routing & dynamic MySQL port",
-      meta: "17 Nov 2026 · Anant",
-      badge: "Docker",
       url: "https://github.com/Anantctrl/CMP/commits/main",
     },
     {
@@ -331,15 +348,15 @@ window.SITE_DATA = {
       },
       {
         name: "Python",
-        detail: "Voice-Agent (487 KB), reACT-Tools-Agent, Meta-AI Agent",
+        detail: "Voice-Agent (487 KB), Meta-AI Agent (130 KB), reACT-Tools-Agent (54 KB)",
         color: "#7aa36b",
-        bytes: 540867,
+        bytes: 673475,
       },
       {
-        name: "JS · CSS · HTML",
-        detail: "CMP frontend & tooling",
+        name: "JS · Vue · CSS · HTML",
+        detail: "Meta-AI Agent Vue UI & CMP frontend",
         color: "#e8c25a",
-        bytes: 14999,
+        bytes: 87908,
       },
       {
         name: "Dockerfile",
