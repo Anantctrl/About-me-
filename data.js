@@ -230,12 +230,12 @@ window.SITE_DATA = {
         "Hierarchical multi-agent orchestrator with ReAct, CoT, dynamic Tool Agent, episodic memory, NVIDIA NIM & Vue UI",
       img: "img/proj_meta.jpg",
       summary:
-        "A full-stack multi-agent AI system extending Jeomon/Meta-Agent-with-More-Agents. A central Meta Agent breaks complex queries into subtasks and delegates them across a ReAct Agent, Chain-of-Thought Agent, and dynamic Tool Agent (generate, update, debug & install packages), backed by episodic memory, an intent router, FastAPI + WebSockets + SQLModel, and a 22-component Vue.js UI. Extended with a custom NVIDIA NIM inference client (ChatNvidia / deepseek-ai/deepseek-v4-pro) alongside Groq, Gemini, Mistral & Ollama.",
+        "A full-stack multi-agent AI system where a central Meta Agent breaks complex queries into subtasks and delegates them across a ReAct Agent, Chain-of-Thought Agent, and dynamic Tool Agent (generate, update, debug & install packages), backed by episodic memory, an intent router, FastAPI + WebSockets + SQLModel, and a 22-component Vue.js UI. Includes a custom NVIDIA NIM inference client (ChatNvidia / deepseek-ai/deepseek-v4-pro) alongside Groq, Gemini, Mistral & Ollama.",
       highlights: [
         "4 specialized agents (Meta, ReAct, CoT & dynamic Tool Agent) with episodic memory (add/retrieve/update/replace) & intent routing",
         "Custom ChatNvidia (NVIDIA NIM) OpenAI-compatible client supporting deepseek-ai/deepseek-v4-pro alongside Groq, Gemini, Mistral & Ollama",
         "Full-stack FastAPI + WebSockets + SQLModel API (agent, conversation, integration, message, tool & user routes) + Vue.js UI (22 components)",
-        "Cleanly based on Jeomon/Meta-Agent-with-More-Agents with updated Groq, app, experimental, tools & QueryPanel workflows",
+        "Updated Groq, app, experimental, tools & QueryPanel workflows for multi-provider inference",
       ],
       facts: [
         { label: "Last Pushed", value: "Dec 30, 2026" },
@@ -256,10 +256,6 @@ window.SITE_DATA = {
         {
           label: "Agents",
           url: "https://github.com/Anantctrl/Meta-AI-agent-/tree/main/src/agent",
-        },
-        {
-          label: "Upstream",
-          url: "https://github.com/Jeomon/Meta-Agent-with-More-Agents",
         },
       ],
     },
