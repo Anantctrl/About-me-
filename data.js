@@ -248,16 +248,7 @@ window.SITE_DATA = {
         { name: "Vue", bytes: 57139, color: "#a1cde3" },
         { name: "JavaScript", bytes: 15770, color: "#e8c25a" },
       ],
-      links: [
-        {
-          label: "Repository",
-          url: "https://github.com/Anantctrl/Meta-AI-agent-",
-        },
-        {
-          label: "Agents",
-          url: "https://github.com/Anantctrl/Meta-AI-agent-/tree/main/src/agent",
-        },
-      ],
+      links: [],
     },
   ],
 
@@ -292,7 +283,7 @@ window.SITE_DATA = {
         "Meta-AI Agent — Add NVIDIA NIM provider (ChatNvidia), update Groq/app/experimental/tools & QueryPanel",
       meta: "30 Dec 2026 · Anant",
       badge: "Python",
-      url: "https://github.com/Anantctrl/Meta-AI-agent-",
+      url: "",
     },
     {
       num: "02",

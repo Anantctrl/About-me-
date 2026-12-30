@@ -355,8 +355,9 @@
           </div>
           <ul class="tracks pub-list">
             ${DATA.activity
-              .map(
-                (a) => `
+              .map((a) =>
+                a.url
+                  ? `
               <li>
                 <a href="${esc(a.url)}" target="_blank" rel="noopener noreferrer" class="track-row">
                   <span class="num">${esc(a.num)}</span>
@@ -366,6 +367,17 @@
                   </span>
                   <span class="track-end">${esc(a.badge)}</span>
                 </a>
+              </li>`
+                  : `
+              <li>
+                <div class="track-row track-static">
+                  <span class="num">${esc(a.num)}</span>
+                  <span class="track-main">
+                    <span class="track-title">${esc(a.title)}</span>
+                    <span class="track-sub">${esc(a.meta)}</span>
+                  </span>
+                  <span class="track-end">${esc(a.badge)}</span>
+                </div>
               </li>`
               )
               .join("")}
